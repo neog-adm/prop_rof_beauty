@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="description" content="Auditoría Estratégica ROF Beauty — Presentación Neogestión">
+  <title>ROF Beauty · Auditoría Estratégica | Neogestión</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Urbanist:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ─── Reset ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    img { max-width: 100%; display: block; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    a { color: inherit; }
+
+    /* ─── Variables ─── */
+    :root {
+      --neo-carbon:    #2C2C2C;
+      --neo-white:     #FFFFFF;
+      --neo-teal-lt:   #64AFA8;
+      --neo-teal-dk:   #0B5F69;
+      --rof-off-white: #FDFCF8;
+      --rof-ivory:     #F3F0E9;
+      --rof-nude:      #E3DBCC;
+      --rof-obsidian:  #101010;
+      --color-success: #2D7A4F;
+      --color-warning: #B45309;
+      --color-error:   #DC2626;
+      --font-display:  'Baskervville', Georgia, serif;
+      --font-body:     'Urbanist', system-ui, sans-serif;
+      --text-xs:   clamp(0.72rem,  2vw,   0.8rem);
+      --text-sm:   clamp(0.85rem,  2.5vw, 0.95rem);
+      --text-base: clamp(1rem,     3vw,   1.1rem);
+      --text-lg:   clamp(1.1rem,   3.5vw, 1.3rem);
+      --text-xl:   clamp(1.4rem,   5vw,   1.9rem);
+      --text-2xl:  clamp(1.9rem,   6vw,   2.8rem);
+      --text-3xl:  clamp(2.5rem,   8vw,   4rem);
+      --space-xs:  0.5rem;
+      --space-sm:  1rem;
+      --space-md:  1.5rem;
+      --space-lg:  2.5rem;
+      --space-xl:  4rem;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --shadow:    0 2px 20px rgba(0,0,0,0.07);
+      --shadow-md: 0 4px 30px rgba(0,0,0,0.12);
+      --transition: 0.3s ease;
+    }
+
+    /* ─── Base ─── */
+    body {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: var(--text-base);
+      color: var(--neo-carbon);
+      background: var(--rof-off-white);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    /* ─── Login Overlay ─── */
+    #login-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--neo-carbon);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      transition: opacity 0.5s ease;
+    }
+    #login-overlay.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .login-card {
+      background: var(--neo-white);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg) var(--space-lg);
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .login-logo {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      margin: 0 auto var(--space-sm);
+    }
+    .login-brand {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      color: var(--neo-teal-dk);
+      letter-spacing: 0.04em;
+      margin-bottom: var(--space-xs);
+    }
+    .login-subtitle {
+      font-size: var(--text-sm);
+      color: #888;
+      margin-bottom: var(--space-lg);
+    }
+    .field-group {
+      text-align: left;
+      margin-bottom: var(--space-sm);
+    }
+    .field-group label {
+      display: block;
+      font-size: var(--text-xs);
+      font-weight: 500;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.35rem;
+    }
+    .field-group input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid var(--rof-nude);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--neo-carbon);
+      background: var(--rof-off-white);
+      transition: border-color var(--transition);
+      outline: none;
+    }
+    .field-group input:focus { border-color: var(--neo-teal-lt); }
+    #login-error {
+      color: var(--color-error);
+      font-size: var(--text-sm);
+      margin-bottom: var(--space-sm);
+      min-height: 1.4em;
+    }
+    .btn-login {
+      width: 100%;
+      padding: 0.85rem;
+      background: var(--neo-teal-dk);
+      color: white;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: background var(--transition), transform 0.1s ease;
+    }
+    .btn-login:hover { background: #0a4f58; }
+    .btn-login:active { transform: scale(0.98); }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      20%,60%  { transform: translateX(-8px); }
+      40%,80%  { transform: translateX(8px); }
+    }
+    .shake { animation: shake 0.4s ease; }
+
+    /* ─── App ─── */
+    #app { min-height: 100vh; }
+
+    /* ─── Site Header ─── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(44,44,44,0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 0.75rem var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .header-logo {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+    }
+    .header-name {
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      color: var(--neo-teal-lt);
+      letter-spacing: 0.05em;
+    }
+    .header-badge {
+      font-size: var(--text-xs);
+      color: #aaa;
+      font-weight: 300;
+    }
+
+    /* ─── Sections Base ─── */
+    .pres-section {
+      padding: var(--space-xl) 0;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .pres-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .section-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 var(--space-md);
+    }
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .section-number {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      color: var(--neo-teal-lt);
+      opacity: 0.5;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      line-height: 1.2;
+      font-weight: 400;
+    }
+    .section-lead {
+      font-size: var(--text-lg);
+      line-height: 1.6;
+      margin-bottom: var(--space-lg);
+      opacity: 0.9;
+    }
+
+    /* ─── Sección fondos ─── */
+    #s-hero          { background: var(--neo-carbon);   color: white; }
+    #s-diagnostico   { background: var(--rof-off-white); }
+    #s-buyer-persona { background: var(--neo-white); }
+    #s-diferenciador { background: var(--neo-teal-dk);   color: white; }
+    #s-plan          { background: var(--rof-off-white); }
+    #s-protocolo     { background: var(--neo-white); }
+    #s-embajadoras   { background: var(--rof-ivory); }
+    #s-productos     { background: var(--neo-white); }
+    #s-objetivos     { background: var(--rof-off-white); }
+    #s-proximos      { background: var(--neo-carbon);   color: white; }
+
+    /* ─── Hero ─── */
+    #s-hero { padding: var(--space-xl) 0 var(--space-lg); text-align: center; }
+    .hero-inner { max-width: 700px; margin: 0 auto; padding: 0 var(--space-md); }
+    .hero-presenter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .hero-neo-logo {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+    }
+    .hero-presenter-text {
+      text-align: left;
+    }
+    .hero-presenter-brand {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      color: var(--neo-teal-lt);
+      letter-spacing: 0.06em;
+    }
+    .hero-presenter-label {
+      font-size: var(--text-xs);
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .hero-divider {
+      width: 40px;
+      height: 1.5px;
+      background: var(--neo-teal-lt);
+      margin: var(--space-md) auto;
+      opacity: 0.5;
+    }
+    .hero-rof-logo {
+      width: clamp(140px, 40vw, 200px);
+      height: auto;
+      margin: 0 auto var(--space-md);
+      border-radius: var(--radius-sm);
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: var(--space-xs);
+    }
+    .hero-title em {
+      color: var(--neo-teal-lt);
+      font-style: italic;
+    }
+    .hero-subtitle {
+      font-size: var(--text-sm);
+      color: #aaa;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-lg);
+    }
+    .hero-tagline {
+      display: inline-block;
+      background: rgba(100,175,168,0.15);
+      border: 1px solid rgba(100,175,168,0.3);
+      border-radius: 50px;
+      padding: 0.5rem 1.25rem;
+      font-size: var(--text-sm);
+      color: var(--neo-teal-lt);
+      letter-spacing: 0.04em;
+    }
+    .hero-scroll {
+      margin-top: var(--space-xl);
+      font-size: var(--text-xs);
+      color: #666;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .hero-scroll-arrow {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(to bottom, #666, transparent);
+    }
+
+    /* ─── Cards ─── */
+    .card {
+      background: var(--neo-white);
+      border: 1px solid var(--rof-nude);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      box-shadow: var(--shadow);
+    }
+    .card-rof {
+      background: var(--rof-off-white);
+      border-color: var(--rof-nude);
+    }
+    .card-teal {
+      background: var(--neo-teal-dk);
+      color: white;
+      border-color: transparent;
+    }
+    .card-teal-lt {
+      background: var(--neo-teal-lt);
+      color: white;
+      border-color: transparent;
+    }
+
+    /* ─── Badges / Tags ─── */
+    .badge {
+      display: inline-block;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 50px;
+    }
+    .badge-hoy    { background: #FEF3C7; color: #92400E; }
+    .badge-ideal  { background: #D1FAE5; color: #065F46; }
+    .badge-area   { background: var(--rof-nude); color: var(--neo-carbon); }
+    .badge-urgente      { background: #FEE2E2; color: #991B1B; }
+    .badge-esta-semana  { background: #FEF3C7; color: #92400E; }
+    .badge-proximo-mes  { background: #D1FAE5; color: #065F46; }
+    .badge-white { background: rgba(255,255,255,0.2); color: white; }
+
+    /* ─── Diagnóstico ─── */
+    .diag-grid {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .diag-card {
+      border: 1px solid var(--rof-nude);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--neo-white);
+      box-shadow: var(--shadow);
+    }
+    .diag-card-header {
+      padding: 0.6rem var(--space-md);
+      background: var(--neo-carbon);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .diag-card-header span {
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      color: var(--neo-teal-lt);
+      letter-spacing: 0.04em;
+    }
+    .diag-card-body {
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .diag-row { display: flex; gap: 0.6rem; align-items: flex-start; }
+    .diag-row .badge { flex-shrink: 0; margin-top: 0.15rem; }
+    .diag-row p { font-size: var(--text-sm); line-height: 1.5; }
+
+    /* ─── Buyer Persona ─── */
+    .persona-card {
+      border: 1px solid var(--rof-nude);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .persona-header {
+      background: var(--neo-carbon);
+      padding: var(--space-lg) var(--space-md);
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+    .persona-floral {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      margin: 0 auto var(--space-sm);
+      opacity: 0.85;
+    }
+    .persona-name {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      color: var(--neo-teal-lt);
+      font-style: italic;
+    }
+    .persona-tagline {
+      font-size: var(--text-sm);
+      color: #bbb;
+      margin-top: 0.3rem;
+    }
+    .persona-body {
+      background: var(--neo-white);
+      padding: var(--space-md);
+    }
+    .persona-traits {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .persona-traits li {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      font-size: var(--text-sm);
+      line-height: 1.5;
+    }
+    .trait-icon {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--rof-ivory);
+      border: 1px solid var(--rof-nude);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+    .persona-descartado {
+      margin-top: var(--space-md);
+      background: var(--rof-ivory);
+      border: 1px solid var(--rof-nude);
+      border-radius: var(--radius-md);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .persona-descartado p {
+      font-size: var(--text-sm);
+      color: #777;
+      margin-top: 0.4rem;
+    }
+
+    /* ─── Diferenciador ─── */
+    #s-diferenciador .section-number { color: rgba(255,255,255,0.3); }
+    #s-diferenciador .section-title { color: white; }
+    .diferenciador-quote {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-style: italic;
+      line-height: 1.3;
+      text-align: center;
+      padding: var(--space-lg) var(--space-md);
+      border-top: 1px solid rgba(255,255,255,0.15);
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      margin: var(--space-lg) 0;
+      color: rgba(255,255,255,0.95);
+    }
+    .diferenciador-quote cite {
+      display: block;
+      font-family: var(--font-body);
+      font-style: normal;
+      font-size: var(--text-sm);
+      color: rgba(255,255,255,0.5);
+      margin-top: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .vs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .vs-card {
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      font-size: var(--text-sm);
+    }
+    .vs-card-bad {
+      background: rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .vs-card-good {
+      background: rgba(100,175,168,0.2);
+      border: 1px solid rgba(100,175,168,0.4);
+    }
+    .vs-label {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+      opacity: 0.7;
+    }
+    .vs-card-bad .vs-label { color: #f87171; }
+    .vs-card-good .vs-label { color: var(--neo-teal-lt); }
+    .hashtag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: var(--space-md);
+    }
+    .hashtag {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50px;
+      padding: 0.3rem 0.85rem;
+      font-size: var(--text-xs);
+      color: rgba(255,255,255,0.8);
+      font-family: monospace;
+    }
+    .content-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-md);
+      font-size: var(--text-sm);
+    }
+    .content-table th {
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.5);
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+    .content-table td {
+      padding: 0.8rem 0.75rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      vertical-align: top;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.5;
+    }
+
+    /* ─── Plan 4 Semanas ─── */
+    .timeline { position: relative; padding-left: 2.5rem; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0.75rem;
+      top: 0.5rem;
+      bottom: 0.5rem;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--neo-teal-lt), transparent);
+    }
+    .week-block {
+      position: relative;
+      margin-bottom: var(--space-lg);
+    }
+    .week-block:last-child { margin-bottom: 0; }
+    .week-dot {
+      position: absolute;
+      left: -2.5rem;
+      top: 0.25rem;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--neo-teal-dk);
+      color: white;
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 3px var(--rof-off-white);
+    }
+    .week-header {
+      margin-bottom: 0.75rem;
+    }
+    .week-dates {
+      font-size: var(--text-xs);
+      color: var(--neo-teal-dk);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .week-theme {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      margin-top: 0.2rem;
+    }
+    .week-actions {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .action-card {
+      background: var(--neo-white);
+      border: 1px solid var(--rof-nude);
+      border-radius: var(--radius-md);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--shadow);
+    }
+    .action-meta {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .action-day {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--neo-teal-dk);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .action-format {
+      font-size: var(--text-xs);
+      background: var(--rof-ivory);
+      border: 1px solid var(--rof-nude);
+      border-radius: 50px;
+      padding: 0.15rem 0.55rem;
+      color: #666;
+    }
+    .action-desc { font-size: var(--text-sm); line-height: 1.5; }
+    .copyable-text {
+      background: var(--rof-ivory);
+      border-left: 3px solid var(--neo-teal-lt);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 0.6rem var(--space-sm);
+      margin-top: 0.5rem;
+      font-size: var(--text-xs);
+      color: #555;
+      font-style: italic;
+      line-height: 1.55;
+    }
+    .offlines-block {
+      margin-top: var(--space-sm);
+      background: rgba(11,95,105,0.06);
+      border: 1px dashed var(--neo-teal-lt);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem var(--space-md);
+      font-size: var(--text-sm);
+    }
+    .offlines-block strong { color: var(--neo-teal-dk); }
+    .apertura-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--neo-teal-dk);
+      color: white;
+      border-radius: 50px;
+      padding: 0.6rem 1.4rem;
+      font-family: var(--font-display);
+      font-size: var(--text-base);
+      margin: var(--space-lg) auto 0;
+    }
+
+    /* ─── Protocolo Wow ─── */
+    .protocolo-steps {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .protocolo-step {
+      display: flex;
+      gap: var(--space-sm);
+    }
+    .step-number {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--neo-teal-dk);
+      color: white;
+      font-family: var(--font-display);
+      font-size: var(--text-base);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-content { flex: 1; }
+    .step-label {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      margin-bottom: 0.5rem;
+    }
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .checklist li {
+      display: flex;
+      gap: 0.6rem;
+      font-size: var(--text-sm);
+      line-height: 1.5;
+      align-items: flex-start;
+    }
+    .checklist li::before {
+      content: '✦';
+      color: var(--neo-teal-lt);
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+      font-size: 0.7rem;
+    }
+    .cheatsheet {
+      margin-top: var(--space-lg);
+      background: var(--neo-teal-lt);
+      color: white;
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+    }
+    .cheatsheet h4 {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      margin-bottom: var(--space-sm);
+    }
+    .cheatsheet-row {
+      display: flex;
+      gap: 0.75rem;
+      font-size: var(--text-sm);
+      padding: 0.4rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      align-items: flex-start;
+    }
+    .cheatsheet-row:last-child { border-bottom: none; }
+    .cheatsheet-key {
+      font-weight: 600;
+      flex-shrink: 0;
+      width: 80px;
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.75);
+      margin-top: 0.1rem;
+    }
+
+    /* ─── Embajadoras ─── */
+    .embajadoras-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+    }
+    @media (min-width: 600px) {
+      .embajadoras-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .emb-card {
+      background: var(--neo-white);
+      border: 1px solid var(--rof-nude);
+      border-radius: var(--radius-md);
+      padding: var(--space-sm);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .emb-emoji {
+      font-size: 2rem;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+    .emb-name {
+      font-family: var(--font-display);
+      font-size: var(--text-base);
+      margin-bottom: 0.2rem;
+    }
+    .emb-role {
+      font-size: var(--text-xs);
+      color: var(--neo-teal-dk);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.4rem;
+    }
+    .emb-desc { font-size: var(--text-xs); color: #777; line-height: 1.4; }
+    .activacion-steps {
+      margin-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .activacion-step {
+      display: flex;
+      gap: var(--space-sm);
+      background: var(--neo-white);
+      border: 1px solid var(--rof-nude);
+      border-radius: var(--radius-md);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--shadow);
+    }
+    .activacion-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--neo-teal-lt);
+      color: white;
+      font-weight: 600;
+      font-size: var(--text-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .activacion-content { flex: 1; }
+    .activacion-title {
+      font-weight: 500;
+      font-size: var(--text-sm);
+      margin-bottom: 0.3rem;
+    }
+    .activacion-date {
+      font-size: var(--text-xs);
+      color: var(--neo-teal-dk);
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+    .activacion-content p { font-size: var(--text-sm); color: #666; }
+    .copy-block {
+      margin-top: var(--space-md);
+      background: var(--rof-ivory);
+      border: 1px solid var(--rof-nude);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .copy-block-header {
+      padding: 0.5rem var(--space-sm);
+      background: var(--rof-nude);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .copy-block-header span {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #666;
+    }
+    .btn-copy {
+      font-size: var(--text-xs);
+      color: var(--neo-teal-dk);
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border: 1px solid var(--neo-teal-lt);
+      border-radius: 50px;
+      transition: background var(--transition), color var(--transition);
+    }
+    .btn-copy:hover { background: var(--neo-teal-lt); color: white; }
+    .copy-block textarea {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: var(--space-sm);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      color: #555;
+      resize: none;
+      outline: none;
+      line-height: 1.55;
+    }
+
+    /* ─── Productos ─── */
+    .script-card {
+      background: var(--neo-teal-dk);
+      color: white;
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .script-card h4 {
+      font-family: var(--font-display);
+      font-size: var(--text-base);
+      margin-bottom: 0.5rem;
+      color: var(--neo-teal-lt);
+      font-style: italic;
+    }
+    .script-card p { font-size: var(--text-sm); line-height: 1.6; }
+    .productos-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-sm);
+      margin-top: var(--space-md);
+    }
+    .productos-table th {
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #888;
+      border-bottom: 2px solid var(--rof-nude);
+    }
+    .productos-table td {
+      padding: 0.75rem 0.75rem;
+      border-bottom: 1px solid var(--rof-nude);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    .productos-table tr:last-child td { border-bottom: none; }
+
+    /* ─── Objetivos ─── */
+    .hero-stat {
+      text-align: center;
+      padding: var(--space-lg) 0;
+    }
+    .hero-stat-number {
+      font-family: var(--font-display);
+      font-size: var(--text-3xl);
+      color: var(--neo-teal-dk);
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: var(--text-sm);
+      color: #888;
+      margin-top: 0.4rem;
+    }
+    .etapas {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .etapa-card {
+      border: 1px solid var(--rof-nude);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--neo-white);
+      box-shadow: var(--shadow);
+    }
+    .etapa-header {
+      padding: 0.75rem var(--space-md);
+      background: var(--neo-carbon);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .etapa-title {
+      font-family: var(--font-display);
+      font-size: var(--text-base);
+      color: var(--neo-teal-lt);
+    }
+    .etapa-dates {
+      font-size: var(--text-xs);
+      color: #aaa;
+    }
+    .etapa-toggle {
+      font-size: var(--text-lg);
+      color: var(--neo-teal-lt);
+      transition: transform var(--transition);
+    }
+    .etapa-header.open .etapa-toggle { transform: rotate(45deg); }
+    .etapa-body {
+      padding: var(--space-md);
+      display: none;
+    }
+    .etapa-body.open { display: block; }
+    .obj-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .obj-list li {
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      font-size: var(--text-sm);
+      line-height: 1.5;
+    }
+    .obj-list li::before {
+      content: '→';
+      color: var(--neo-teal-lt);
+      flex-shrink: 0;
+      margin-top: 0.05rem;
+    }
+    .kpis-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-sm);
+      margin-top: var(--space-lg);
+    }
+    .kpis-table th {
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #888;
+      border-bottom: 2px solid var(--rof-nude);
+    }
+    .kpis-table td {
+      padding: 0.75rem 0.75rem;
+      border-bottom: 1px solid var(--rof-nude);
+      vertical-align: top;
+    }
+    .kpis-table tr:last-child td { border-bottom: none; }
+
+    /* ─── Próximos Pasos ─── */
+    #s-proximos .section-number { color: rgba(100,175,168,0.4); }
+    #s-proximos .section-title { color: white; }
+    #s-proximos .section-lead { color: #bbb; }
+    .pasos-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .paso-item {
+      display: flex;
+      gap: var(--space-sm);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-md);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .paso-badge { flex-shrink: 0; margin-top: 0.15rem; }
+    .paso-content { flex: 1; }
+    .paso-title {
+      font-weight: 500;
+      font-size: var(--text-base);
+      color: white;
+      margin-bottom: 0.2rem;
+    }
+    .paso-desc {
+      font-size: var(--text-sm);
+      color: #aaa;
+      line-height: 1.5;
+    }
+
+    /* ─── Comment Block ─── */
+    .comment-block {
+      margin-top: var(--space-lg);
+      border-top: 1px solid rgba(100,175,168,0.2);
+      padding-top: var(--space-md);
+    }
+    .comment-toggle {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1.5px dashed var(--neo-teal-lt);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem var(--space-sm);
+      color: var(--neo-teal-dk);
+      font-size: var(--text-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background var(--transition), color var(--transition);
+    }
+    #s-diferenciador .comment-toggle,
+    #s-proximos .comment-toggle {
+      color: rgba(255,255,255,0.7);
+      border-color: rgba(255,255,255,0.3);
+    }
+    #s-diferenciador .comment-toggle:hover,
+    #s-proximos .comment-toggle:hover {
+      background: rgba(255,255,255,0.08);
+      color: white;
+    }
+    .comment-toggle:hover {
+      background: rgba(100,175,168,0.08);
+    }
+    .toggle-icon {
+      font-size: 1.2rem;
+      font-weight: 300;
+      flex-shrink: 0;
+      color: var(--neo-teal-lt);
+      transition: transform var(--transition);
+    }
+    .comment-area { padding-top: 0.6rem; }
+    .comment-area textarea {
+      width: 100%;
+      border: 1.5px solid var(--rof-nude);
+      border-radius: var(--radius-sm);
+      padding: var(--space-sm);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 300;
+      color: var(--neo-carbon);
+      background: var(--rof-off-white);
+      resize: vertical;
+      outline: none;
+      transition: border-color var(--transition);
+      line-height: 1.55;
+    }
+    .comment-area textarea:focus { border-color: var(--neo-teal-lt); }
+    #s-diferenciador .comment-area textarea,
+    #s-proximos .comment-area textarea {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.2);
+      color: white;
+    }
+    #s-diferenciador .comment-area textarea::placeholder,
+    #s-proximos .comment-area textarea::placeholder { color: rgba(255,255,255,0.4); }
+
+    /* ─── Footer ─── */
+    .site-footer {
+      background: var(--rof-ivory);
+      border-top: 1px solid var(--rof-nude);
+      padding: var(--space-xl) var(--space-md);
+      text-align: center;
+    }
+    .footer-inner { max-width: 480px; margin: 0 auto; }
+    .footer-title {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      margin-bottom: var(--space-xs);
+    }
+    .footer-subtitle {
+      font-size: var(--text-sm);
+      color: #888;
+      margin-bottom: var(--space-lg);
+    }
+    .btn-whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto var(--space-sm);
+      padding: 1rem 1.5rem;
+      background: #25D366;
+      color: white;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      font-weight: 500;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(37,211,102,0.4);
+    }
+    .btn-whatsapp:active { transform: scale(0.98); }
+    .footer-note {
+      font-size: var(--text-xs);
+      color: #aaa;
+      margin-bottom: var(--space-xl);
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      border-top: 1px solid var(--rof-nude);
+      padding-top: var(--space-md);
+    }
+    .footer-brand-logo {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      opacity: 0.7;
+    }
+    .footer-brand-text {
+      font-size: var(--text-xs);
+      color: #aaa;
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── Toast ─── */
+    #toast {
+      position: fixed;
+      bottom: var(--space-md);
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--neo-carbon);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      font-size: var(--text-sm);
+      box-shadow: var(--shadow-md);
+      z-index: 500;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ─── Dividers & utils ─── */
+    .divider {
+      height: 1px;
+      background: var(--rof-nude);
+      margin: var(--space-md) 0;
+    }
+    .text-center { text-align: center; }
+    .mb-sm { margin-bottom: var(--space-sm); }
+    .mb-md { margin-bottom: var(--space-md); }
+    .mt-md { margin-top: var(--space-md); }
+
+    /* ─── Prefers Reduced Motion ─── */
+    @media (prefers-reduced-motion: reduce) {
+      .pres-section { opacity: 1; transform: none; transition: none; }
+      * { transition: none !important; animation: none !important; }
+    }
+
+    /* ─── Desktop tweaks ─── */
+    @media (min-width: 640px) {
+      .vs-grid { gap: var(--space-md); }
+      .diag-card-body { flex-direction: row; gap: var(--space-md); }
+      .diag-row { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════ LOGIN OVERLAY ════════ -->
+  <div id="login-overlay" role="dialog" aria-modal="true" aria-label="Acceso a presentación">
+    <div class="login-card">
+      <img src="assets/isotipo.png" alt="Neogestión" class="login-logo">
+      <p class="login-brand">Neogestión</p>
+      <p class="login-subtitle">Presentación estratégica · ROF Beauty</p>
+      <form id="login-form" novalidate>
+        <div class="field-group">
+          <label for="login-user">Usuario</label>
+          <input type="text" id="login-user" autocomplete="username" inputmode="text" placeholder="tu usuario">
+        </div>
+        <div class="field-group">
+          <label for="login-pass">Contraseña</label>
+          <input type="password" id="login-pass" autocomplete="current-password" placeholder="••••••••">
+        </div>
+        <p id="login-error" aria-live="polite" style="height:1.4em;color:#DC2626;font-size:0.85rem;margin-bottom:0.75rem;"></p>
+        <button type="submit" class="btn-login">Ingresar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ════════ APP ════════ -->
+  <div id="app" hidden>
+
+    <!-- Header sticky -->
+    <header class="site-header">
+      <div class="header-brand">
+        <img src="assets/isotipo.png" alt="Neogestión" class="header-logo">
+        <span class="header-name">Neogestión</span>
+      </div>
+      <span class="header-badge">ROF Beauty · Auditoría 2026</span>
+    </header>
+
+    <main id="presentation">
+
+      <!-- ══ 1. HERO ══ -->
+      <section class="pres-section" id="s-hero" data-section="hero">
+        <div class="hero-inner">
+          <div class="hero-presenter">
+            <img src="assets/isotipo.png" alt="Neogestión" class="hero-neo-logo">
+            <div class="hero-presenter-text">
+              <p class="hero-presenter-label">Presenta</p>
+              <p class="hero-presenter-brand">Neogestión</p>
+            </div>
+          </div>
+          <img src="assets/rof_logo.jpeg" alt="ROF Beauty" class="hero-rof-logo">
+          <div class="hero-divider"></div>
+          <h1 class="hero-title">Auditoría <em>Estratégica</em></h1>
+          <p class="hero-subtitle">ROF Beauty &nbsp;·&nbsp; Abril 2026</p>
+          <span class="hero-tagline">Apertura en SFVC: 18 de mayo de 2026</span>
+          <div class="hero-scroll">
+            <span>Deslizá para ver tu plan</span>
+            <div class="hero-scroll-arrow"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ 2. DIAGNÓSTICO ══ -->
+      <section class="pres-section" id="s-diagnostico" data-section="diagnostico">
+        <div class="section-inner">
+          <div class="section-header">
+            <span class="section-number">01</span>
+            <h2 class="section-title">Tu negocio hoy</h2>
+          </div>
+          <p class="section-lead">Esto es lo que encontramos al analizar ROF Beauty: dónde estás parada ahora y adónde vamos a llegar juntas.</p>
+
+          <div class="diag-grid">
+
+            <div class="diag-card">
+              <div class="diag-card-header"><span>Instagram</span></div>
+              <div class="diag-card-body">
+                <div class="diag-row"><span class="badge badge-hoy">Hoy</span><p>1.071 seguidores. 266 publicaciones casi todas de fotos de trabajos, sin texto estratégico ni interacción.</p></div>
+                <div class="diag-row"><span class="badge badge-ideal">Ideal</span><p>2.500+ seguidores en SFVC, publicaciones con mix de contenido humano + resultados, comunidad activa.</p></div>
+              </div>
+            </div>
+
+            <div class="diag-card">
+              <div class="diag-card-header"><span>Agenda y clientas</span></div>
+              <div class="diag-card-body">
+                <div class="diag-row"><span class="badge badge-hoy">Hoy</span><p>180 clientas registradas en ciudad de origen. Agenda arranca desde cero en SFVC.</p></div>
+                <div class="diag-row"><span class="badge badge-ideal">Ideal</span><p>66 turnos mensuales cubiertos (3 clientas/día × 22 días hábiles) a partir del mes 3.</p></div>
+              </div>
+            </div>
+
+            <div class="diag-card">
+              <div class="diag-card-header"><span>Red en Catamarca</span></div>
+              <div class="diag-card-body">
+                <div class="diag-row"><span class="badge badge-hoy">Hoy</span><p>6 contactos clave identificados: Emi, Brisa, Luján, Génesis, Caro y tu tía Ale.</p></div>
+                <div class="diag-row"><span class="badge badge-ideal">Ideal</span><p>15-20 "promotoras" activas generando reservas orgánicas mes a mes.</p></div>
+              </div>
+            </div>
+
+            <div class="diag-card">
+              <div class="diag-card-header"><span>Protocolo de servicio</span></div>
+              <div class="diag-card-body">
+                <div class="diag-row"><span class="badge badge-hoy">Hoy</span><p>Existe y es excelente (aroma, música, trato sin dolor, aceite final) pero no está formalizado ni comunicado.</p></div>
+                <div class="diag-row"><span class="badge badge-ideal">Ideal</span><p>"Protocolo ROF" documentado, aplicado en cada turno y comunicado como diferenciador en redes.</p></div>
+              </div>
+            </div>
+
+            <div class="diag-card">
+              <div class="diag-card-header"><span>Posicionamiento</span></div>
+              <div class="diag-card-body">
+                <div class="diag-row"><span class="badge badge-hoy">Hoy</span><p>Sin diferenciador comunicado en redes. La cuenta muestra resultados pero no dice por qué elegirte.</p></div>
+                <div class="diag-row"><span class="badge badge-ideal">Ideal</span><p>"El salón sin dolor, sin prisa y con alma." Reconocida por la experiencia, no solo por los diseños.</p></div>
+              </div>
+            </div>
+
+            <div class="diag-card">
+              <div class="diag-card-header"><span>Venta de productos</span></div>
+              <div class="diag-card-body">
+                <div class="diag-row"><span class="badge badge-hoy">Hoy</span><p>Tiene productos exhibidos pero no los ofrece ni promueve activamente. Ingreso potencial sin aprovechar.</p></div>
+                <div class="diag-row"><span class="badge badge-ideal">Ideal</span><p>Sugerencia natural integrada al servicio. 30% de clientas lleva algo. Ingreso extra por turno.</p></div>
+              </div>
+            </div>
+
+            <div class="diag-card">
+              <div class="diag-card-header"><span>Copywriting e Instagram</span></div>
+              <div class="diag-card-body">
+                <div class="diag-row"><span class="badge badge-hoy">Hoy</span><p>Mayor barrera: no saber qué escribir y miedo al rechazo virtual. Bloqueo al publicar.</p></div>
+                <div class="diag-row"><span class="badge badge-ideal">Ideal</span><p>Trabaja con plantillas listas. Publica 4-5 veces por semana sin bloqueo, en solo 2 horas semanales.</p></div>
+              </div>
+            </div>
+
+            <div class="diag-card">
+              <div class="diag-card-header"><span>Sistema de reservas</span></div>
+              <div class="diag-card-body">
+                <div class="diag-row"><span class="badge badge-hoy">Hoy</span><p>WhatsApp + NeoTurnos (sistema completo ya implementado). Página web en camino con chatbot.</p></div>
+                <div class="diag-row"><span class="badge badge-ideal">Ideal</span><p>Web activa + chatbot automatizando confirmaciones, recordatorios y toma de turnos.</p></div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="comment-block">
+            <button class="comment-toggle" aria-expanded="false">
+              <span>¿Tenés algún comentario sobre esta sección?</span>
+              <span class="toggle-icon">+</span>
+            </button>
+            <div class="comment-area" hidden>
+              <textarea id="comment-diagnostico" placeholder="Escribí tu observación aquí..." rows="3"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ 3. BUYER PERSONA ══ -->
+      <section class="pres-section" id="s-buyer-persona" data-section="buyer-persona">
+        <div class="section-inner">
+          <div class="section-header">
+            <span class="section-number">02</span>
+            <h2 class="section-title">Tu clienta ideal</h2>
+          </div>
+          <p class="section-lead">La definiste vos misma. Así es la mujer a la que vamos a hablarle en cada publicación, en cada mensaje y en cada detalle del salón.</p>
+
+          <div class="persona-card">
+            <div class="persona-header">
+              <img src="assets/rof_logo_sin_letras.jpeg" alt="ROF Beauty" class="persona-floral">
+              <p class="persona-name">"La Independiente"</p>
+              <p class="persona-tagline">Tu clienta ideal · 22 a 35 años</p>
+            </div>
+            <div class="persona-body">
+              <ul class="persona-traits">
+                <li>
+                  <span class="trait-icon">👩</span>
+                  <span><strong>Quién es:</strong> Mujer de 22 a 35 años (y también señoras adultas que disfrutás mucho). Trabajadora, con su propio ingreso, independiente.</span>
+                </li>
+                <li>
+                  <span class="trait-icon">💬</span>
+                  <span><strong>Personalidad:</strong> Charlatana. Le gusta crear un vínculo con quien la atiende. Para ella el turno no es solo un servicio — es un momento.</span>
+                </li>
+                <li>
+                  <span class="trait-icon">💳</span>
+                  <span><strong>Cómo compra:</strong> Paga la seña sin drama, respeta los horarios y no regatea precios. Valora la calidad por encima del precio.</span>
+                </li>
+                <li>
+                  <span class="trait-icon">✨</span>
+                  <span><strong>Qué busca:</strong> Un lugar donde la traten bien, donde no le duela, donde la escuchen. Su momento de la semana.</span>
+                </li>
+                <li>
+                  <span class="trait-icon">❌</span>
+                  <span><strong>Qué odia:</strong> Esperar, que no le hablen, que le duela, que el trabajo se le caiga rápido.</span>
+                </li>
+              </ul>
+
+              <div class="persona-descartado">
+                <span class="badge badge-area">Segmento no prioritario</span>
+                <p>Mamás con niños pequeños y universitarias que dependen de padres o becas. No es un juicio — es una decisión estratégica para proteger tu agenda y tu energía.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="comment-block">
+            <button class="comment-toggle" aria-expanded="false">
+              <span>¿Tenés algún comentario sobre esta sección?</span>
+              <span class="toggle-icon">+</span>
+            </button>
+            <div class="comment-area" hidden>
+              <textarea id="comment-buyer-persona" placeholder="Escribí tu observación aquí..." rows="3"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ 4. DIFERENCIADOR ══ -->
+      <section class="pres-section" id="s-diferenciador" data-section="diferenciador">
+        <div class="section-inner">
+          <div class="section-header">
+            <span class="section-number">03</span>
+            <h2 class="section-title">Tu gran diferenciador</h2>
+          </div>
+          <p class="section-lead" style="color:rgba(255,255,255,0.75)">Analizamos las quejas más repetidas sobre otros salones en Catamarca. El resultado fue claro: ROF Beauty ya resuelve exactamente lo que la competencia falla.</p>
+
+          <blockquote class="diferenciador-quote">
+            "En ROF Beauty no vas a sentir dolor, y no vas a querer irte."
+            <cite>— La promesa de ROF Beauty</cite>
+          </blockquote>
+
+          <div class="vs-grid">
+            <div class="vs-card vs-card-bad">
+              <p class="vs-label">Otros salones</p>
+              <ul class="checklist">
+                <li style="color:rgba(255,255,255,0.75)">"No me habla"</li>
+                <li style="color:rgba(255,255,255,0.75)">"Me hizo doler"</li>
+                <li style="color:rgba(255,255,255,0.75)">Cortes en cutícula</li>
+                <li style="color:rgba(255,255,255,0.75)">Torno agresivo</li>
+                <li style="color:rgba(255,255,255,0.75)">Demoras sin aviso</li>
+              </ul>
+            </div>
+            <div class="vs-card vs-card-good">
+              <p class="vs-label">ROF Beauty</p>
+              <ul class="checklist">
+                <li style="color:rgba(255,255,255,0.9)">Conversación real</li>
+                <li style="color:rgba(255,255,255,0.9)">Cero dolor garantizado</li>
+                <li style="color:rgba(255,255,255,0.9)">Trato delicado siempre</li>
+                <li style="color:rgba(255,255,255,0.9)">Aceite y detalle final</li>
+                <li style="color:rgba(255,255,255,0.9)">Turnos puntuales</li>
+              </ul>
+            </div>
+          </div>
+
+          <p style="font-size:var(--text-sm);color:rgba(255,255,255,0.6);margin-bottom:var(--space-sm)">Cómo comunicarlo en Instagram (sin sonar a publicidad):</p>
+          <table class="content-table">
+            <thead>
+              <tr><th>Qué decir</th><th>Cómo decirlo</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>No duele</td><td>"Llegó con miedo porque en otro salón le cortaron la cutícula hasta hacerla sangrar. Se fue diciendo que no sintió nada."</td></tr>
+              <tr><td>Hablo con mis clientas</td><td>"Hay clientas que me dicen que el turno es su momento favorito de la semana. No es solo por las uñas."</td></tr>
+              <tr><td>El protocolo sensorial</td><td>"Antes de empezar, aceite. Al final, aceite. En el medio, café y música. Así se vive un turno en ROF."</td></tr>
+              <tr><td>El resultado dura</td><td>"Estas son las uñas de [clienta] a las 4 semanas. Así quedaron."</td></tr>
+            </tbody>
+          </table>
+
+          <p style="font-size:var(--text-sm);color:rgba(255,255,255,0.6);margin-top:var(--space-md);margin-bottom:0.6rem">Usá siempre estos hashtags en tus publicaciones:</p>
+          <div class="hashtag-cloud">
+            <span class="hashtag">#uñascatamarca</span>
+            <span class="hashtag">#manicuracatamarca</span>
+            <span class="hashtag">#catamarqueña</span>
+            <span class="hashtag">#sfvc</span>
+            <span class="hashtag">#catamarcaargentina</span>
+            <span class="hashtag">#rofbeauty</span>
+            <span class="hashtag">#uñassfvc</span>
+            <span class="hashtag">#catamarca</span>
+          </div>
+
+          <div class="comment-block">
+            <button class="comment-toggle" aria-expanded="false">
+              <span>¿Tenés algún comentario sobre esta sección?</span>
+              <span class="toggle-icon">+</span>
+            </button>
+            <div class="comment-area" hidden>
+              <textarea id="comment-diferenciador" placeholder="Escribí tu observación aquí..." rows="3"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ 5. PLAN 4 SEMANAS ══ -->
+      <section class="pres-section" id="s-plan" data-section="plan-4-semanas">
+        <div class="section-inner">
+          <div class="section-header">
+            <span class="section-number">04</span>
+            <h2 class="section-title">Plan de 4 semanas</h2>
+          </div>
+          <p class="section-lead">Desde hoy hasta el 18 de mayo. Cada publicación planificada, con el texto listo para copiar y adaptar. Solo necesitás 2 horas por semana.</p>
+
+          <div class="timeline">
+
+            <div class="week-block">
+              <div class="week-dot">1</div>
+              <div class="week-header">
+                <p class="week-dates">14 — 20 de abril</p>
+                <p class="week-theme">"Algo está por pasar"</p>
+              </div>
+              <div class="week-actions">
+                <div class="action-card">
+                  <div class="action-meta">
+                    <span class="action-day">Lun 14</span>
+                    <span class="action-format">Post</span>
+                  </div>
+                  <p class="action-desc">Foto del mejor trabajo reciente con mención sutil a la mudanza.</p>
+                  <p class="copyable-text">"Diez uñas. Dos horas. Sin dolor. Así quedó esta semana. Y así quedan todas las que pasan por ROF. ¿Ya saben que pronto vamos a una ciudad nueva? 👀 #rofbeauty"</p>
+                </div>
+                <div class="action-card">
+                  <div class="action-meta">
+                    <span class="action-day">Mié 16</span>
+                    <span class="action-format">Reel 15 seg</span>
+                  </div>
+                  <p class="action-desc">Video con cajas o cosas empacadas, música trendy. Sin texto hablado.</p>
+                  <p class="copyable-text">Texto del reel: "Algo se está moviendo… 📦" / Caption: "Cuando tu negocio te pide que lo lleves más lejos. Muy pronto."</p>
+                </div>
+                <div class="action-card">
+                  <div class="action-meta">
+                    <span class="action-day">Vie 18</span>
+                    <span class="action-format">Story + encuesta</span>
+                  </div>
+                  <p class="action-desc">Encuesta simple: "¿Ya saben adónde nos mudamos?" — Opción A: ¡Catamarca! · Opción B: No tengo idea.</p>
+                </div>
+              </div>
+              <div class="offlines-block">
+                <strong>Fuera de redes esta semana:</strong> Escribirle a Emi, Brisa, Luján, Génesis, Caro y tu tía Ale por WhatsApp de forma individual. Contarles que en un mes abrís en Catamarca y pedirles que te ayuden a correr la voz.
+              </div>
+            </div>
+
+            <div class="week-block">
+              <div class="week-dot">2</div>
+              <div class="week-header">
+                <p class="week-dates">21 — 27 de abril</p>
+                <p class="week-theme">"ROF Beauty llega a Catamarca"</p>
+              </div>
+              <div class="week-actions">
+                <div class="action-card">
+                  <div class="action-meta">
+                    <span class="action-day">Lun 21</span>
+                    <span class="action-format">Post especial</span>
+                  </div>
+                  <p class="action-desc">El anuncio oficial. Diseño con fondo de la marca. Este es el post más importante de las 4 semanas.</p>
+                  <p class="copyable-text">"Se viene ROF Beauty a Catamarca. 📍 El 18 de mayo abro mi salón en Caseros 385, San Fernando del Valle de Catamarca. Si sos de Catamarca o conocés a alguien que lo sea: guardá este post. Muy pronto empiezo a tomar los primeros turnos. #catamarca #uñascatamarca #rofbeauty"</p>
+                </div>
+                <div class="action-card">
+                  <div class="action-meta">
+                    <span class="action-day">Mié 23</span>
+                    <span class="action-format">Reel</span>
+                  </div>
+                  <p class="action-desc">¿Qué es ROF Beauty? Mostrá servicios, espacio y vos. Puede ser con texto animado si no querés hablar a cámara todavía.</p>
+                  <p class="copyable-text">"Para las que me conocen recién: soy Rocío. Hago uñas y pestañas con un protocolo diferente. Sin dolor. Con café. Con conversación. Y con resultado que dura. Esto es ROF Beauty."</p>
+                </div>
+                <div class="action-card">
+                  <div class="action-meta">
+                    <span class="action-day">Vie 25</span>
+                    <span class="action-format">Carrusel</span>
+                  </div>
+                  <p class="action-desc">5 slides: "Lo que vas a encontrar en ROF Beauty" — Sin dolor / El mejor café / Te voy a hablar / El resultado dura / Logo + fecha + dirección.</p>
+                </div>
+              </div>
+              <div class="offlines-block">
+                <strong>Fuera de redes:</strong> Pedirles a tus embajadoras que compartan el post del anuncio en sus historias. Enviarles el link directamente al chat.
+              </div>
+            </div>
+
+            <div class="week-block">
+              <div class="week-dot">3</div>
+              <div class="week-header">
+                <p class="week-dates">28 abril — 4 de mayo</p>
+                <p class="week-theme">"El proceso" — Mostrarte como persona</p>
+              </div>
+              <div class="week-actions">
+                <div class="action-card">
+                  <div class="action-meta">
+                    <span class="action-day">Lun 28</span>
+                    <span class="action-format">Reel / Story</span>
+                  </div>
+                  <p class="action-desc">Video del viaje / mudanza / llegada a Catamarca. No tiene que ser perfecto — la autenticidad es el punto.</p>
+                  <p class="copyable-text">"Así se muda una emprendedora. Con las valijas, con el nervio, y con las ganas de todo. 🌵"</p>
+                </div>
+                <div class="action-card">
+                  <div class="action-meta">
+                    <span class="action-day">Mié 30</span>
+                    <span class="action-format">Post</span>
+                  </div>
+                  <p class="action-desc">Foto del espacio nuevo (aunque esté vacío o a medio armar). Esta foto puede ser muy poderosa.</p>
+                  <p class="copyable-text">"Este es el lugar. Vacío todavía. Pero ya puedo imaginar todo lo que va a pasar acá. 📍 Caseros 385, Catamarca. Falta poco."</p>
+                </div>
+                <div class="action-card">
+                  <div class="action-meta">
+                    <span class="action-day">Vie 2/5</span>
+                    <span class="action-format">Reel educativo</span>
+                  </div>
+                  <p class="action-desc">Video del proceso de esterilización de herramientas. Esta idea ya la tenés — es el momento de usarla.</p>
+                  <p class="copyable-text">"Esto es lo que ves antes de que empiece tu turno. Herramientas limpias. Siempre. Porque tu salud importa más que el tiempo que tarda. ¿Sabías que no todos los salones hacen esto?"</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="week-block">
+              <div class="week-dot">4</div>
+              <div class="week-header">
+                <p class="week-dates">5 — 11 de mayo</p>
+                <p class="week-theme">"Abrimos. ¿Sos de las primeras?"</p>
+              </div>
+              <div class="week-actions">
+                <div class="action-card">
+                  <div class="action-meta">
+                    <span class="action-day">Lun 5</span>
+                    <span class="action-format">Reel</span>
+                  </div>
+                  <p class="action-desc">El local ya armado. Recorrido de 15-20 segundos. Este reel tiene que llegar a la mayor cantidad de personas posible.</p>
+                  <p class="copyable-text">"Ya está. El salón está listo. 📍 Caseros 385, Catamarca. Abrimos el 18 de mayo. Los primeros turnos tienen beneficio especial. ¿Quién quiere ser de las primeras?"</p>
+                </div>
+                <div class="action-card">
+                  <div class="action-meta">
+                    <span class="action-day">Mié 7</span>
+                    <span class="action-format">Carrusel</span>
+                  </div>
+                  <p class="action-desc">Lista de servicios con descripción simple. Incluir los precios o "consultá por DM".</p>
+                </div>
+                <div class="action-card">
+                  <div class="action-meta">
+                    <span class="action-day">Sáb 10</span>
+                    <span class="action-format">Reel estrella</span>
+                  </div>
+                  <p class="action-desc">El video más importante: "Así es un turno en ROF Beauty." De la bienvenida al resultado final. Este vende la experiencia completa.</p>
+                  <p class="copyable-text">"Café ✔️ Música ✔️ Manos que no duelen ✔️ Resultado que dura ✔️ ¿Querés vivirlo? Apertura: 18 de mayo. Caseros 385, Catamarca."</p>
+                </div>
+              </div>
+              <div class="offlines-block">
+                <strong>Fuera de redes:</strong> Crear o reclamar el perfil en Google Maps con dirección, fotos y horario. Confirmar los primeros turnos de la semana de apertura.
+              </div>
+            </div>
+
+          </div>
+
+          <div class="text-center mt-md">
+            <span class="apertura-pill">📍 Apertura: 18 de mayo de 2026 · Caseros 385, SFVC</span>
+          </div>
+
+          <div class="comment-block">
+            <button class="comment-toggle" aria-expanded="false">
+              <span>¿Tenés algún comentario sobre esta sección?</span>
+              <span class="toggle-icon">+</span>
+            </button>
+            <div class="comment-area" hidden>
+              <textarea id="comment-plan-4-semanas" placeholder="Escribí tu observación aquí..." rows="3"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ 6. PROTOCOLO WOW ══ -->
+      <section class="pres-section" id="s-protocolo" data-section="protocolo-wow">
+        <div class="section-inner">
+          <div class="section-header">
+            <span class="section-number">05</span>
+            <h2 class="section-title">Protocolo Wow</h2>
+          </div>
+          <p class="section-lead">Ya hacés la mayoría de esto de forma intuitiva. Acá lo formalizamos para que sea igual en cada turno, sin depender de la memoria o del humor del día.</p>
+
+          <div class="protocolo-steps">
+
+            <div class="protocolo-step">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <p class="step-label">Antes de llegar</p>
+                <ul class="checklist">
+                  <li>Confirmar el turno por WhatsApp con el nombre de la clienta (no un mensaje genérico)</li>
+                  <li>Preguntarle si ya tiene diseño en mente o prefiere ver opciones cuando llegue</li>
+                  <li>Asegurarse de que el recordatorio automático de NeoTurnos llegue 24 hs antes</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="protocolo-step">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <p class="step-label">Al llegar — La primera impresión</p>
+                <ul class="checklist">
+                  <li>Difusor con aroma a café, caramelo y vainilla encendido desde antes</li>
+                  <li>Música suave de fondo (playlist preparada de antemano)</li>
+                  <li>Espacio limpio y listo</li>
+                  <li>Saludarla por su nombre: "¡Hola [nombre], pasá! Ya tengo todo listo para vos."</li>
+                  <li>Ofrecer bebida: "¿Querés café o algo frío?" — No preguntar si quiere, sino qué quiere.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="protocolo-step">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <p class="step-label">Durante el servicio</p>
+                <ul class="checklist">
+                  <li>Arrancar con una pregunta fácil: "¿Cómo estuvo la semana?" — dejar que ella elija si quiere hablar o relajarse</li>
+                  <li>Trato delicado siempre: sin forzar, sin apurar. El protocolo sin dolor es el diferenciador #1</li>
+                  <li>Si la clienta pregunta qué estás haciendo, explicarle brevemente. Genera confianza</li>
+                  <li>Ofrecer el producto en el momento justo (ver sección de productos)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="protocolo-step">
+              <div class="step-number">4</div>
+              <div class="step-content">
+                <p class="step-label">Al terminar — El cierre que genera la próxima visita</p>
+                <ul class="checklist">
+                  <li>Aceite de cutículas sin guantes — nunca omitirlo, es el detalle que hace que algunas se duerman</li>
+                  <li>Ofrecer foto del trabajo terminado (siempre pedir permiso para usar en redes)</li>
+                  <li>Antes de que se levante: "¿Cuándo te lo reservo para las próximas semanas?"</li>
+                  <li>El detallito sorpresa: tarjetita de cuidado post-servicio o muestra de aceite de cutículas</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="protocolo-step">
+              <div class="step-number">5</div>
+              <div class="step-content">
+                <p class="step-label">Después del turno</p>
+                <ul class="checklist">
+                  <li>Mensaje 24-48 hs después: "Hola [nombre], ¿cómo quedaron las uñas? Espero que te estés gustando mucho 💅"</li>
+                  <li>Si responde con algo positivo: pedirle una reseña en Google o una mención en sus historias</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="cheatsheet">
+            <h4>Cheat Sheet del Protocolo ROF</h4>
+            <div class="cheatsheet-row">
+              <span class="cheatsheet-key">Antes</span>
+              <span>Confirmar por WhatsApp con nombre + pregunta de diseño</span>
+            </div>
+            <div class="cheatsheet-row">
+              <span class="cheatsheet-key">Llegada</span>
+              <span>Nombre + ambiente listo (aroma + música) + bebida sin preguntar si quiere</span>
+            </div>
+            <div class="cheatsheet-row">
+              <span class="cheatsheet-key">Durante</span>
+              <span>Sin dolor · Preguntar cómo estuvo la semana · Ofrecer producto en el momento justo</span>
+            </div>
+            <div class="cheatsheet-row">
+              <span class="cheatsheet-key">Al final</span>
+              <span>Aceite sin guantes · Foto (con permiso) · Reservar próximo turno · Detallito sorpresa</span>
+            </div>
+            <div class="cheatsheet-row">
+              <span class="cheatsheet-key">Después</span>
+              <span>Mensaje a las 24-48 hs · Si responde bien → pedir reseña en Google</span>
+            </div>
+          </div>
+
+          <div class="comment-block">
+            <button class="comment-toggle" aria-expanded="false">
+              <span>¿Tenés algún comentario sobre esta sección?</span>
+              <span class="toggle-icon">+</span>
+            </button>
+            <div class="comment-area" hidden>
+              <textarea id="comment-protocolo-wow" placeholder="Escribí tu observación aquí..." rows="3"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ 7. EMBAJADORAS ══ -->
+      <section class="pres-section" id="s-embajadoras" data-section="embajadoras">
+        <div class="section-inner">
+          <div class="section-header">
+            <span class="section-number">06</span>
+            <h2 class="section-title">Tu red de embajadoras</h2>
+          </div>
+          <p class="section-lead">Ya tenés seis personas en Catamarca que te conocen, confían en tu trabajo y tienen buenas redes. Son tu mayor ventaja para el arranque.</p>
+
+          <div class="embajadoras-grid">
+            <div class="emb-card">
+              <span class="emb-emoji">👩‍👧</span>
+              <p class="emb-name">Tía Ale</p>
+              <p class="emb-role">Promotora principal</p>
+              <p class="emb-desc">Tu embajadora #1. Red adulta, confianza total. Recomienda directamente a sus amigas y conocidas.</p>
+            </div>
+            <div class="emb-card">
+              <span class="emb-emoji">✨</span>
+              <p class="emb-name">Emi Gómez</p>
+              <p class="emb-role">Embajadora digital</p>
+              <p class="emb-desc">Ex-clienta conectora. Comparte en historias y recomienda a su red.</p>
+            </div>
+            <div class="emb-card">
+              <span class="emb-emoji">💬</span>
+              <p class="emb-name">Brisa Fuentes</p>
+              <p class="emb-role">Embajadora digital</p>
+              <p class="emb-desc">Ex-clienta conectora. Amplifica el anuncio de apertura.</p>
+            </div>
+            <div class="emb-card">
+              <span class="emb-emoji">🌸</span>
+              <p class="emb-name">Luján Molina</p>
+              <p class="emb-role">Embajadora digital</p>
+              <p class="emb-desc">Ex-clienta conectora. Suma alcance local en SFVC.</p>
+            </div>
+            <div class="emb-card">
+              <span class="emb-emoji">💅</span>
+              <p class="emb-name">Génesis Flores</p>
+              <p class="emb-role">Embajadora digital</p>
+              <p class="emb-desc">Ex-clienta conectora. Parte del primer círculo de difusión.</p>
+            </div>
+            <div class="emb-card">
+              <span class="emb-emoji">🤝</span>
+              <p class="emb-name">Caro Mercado</p>
+              <p class="emb-role">Embajadora digital</p>
+              <p class="emb-desc">Ex-clienta conectora. Completa la red inicial en SFVC.</p>
+            </div>
+          </div>
+
+          <div class="activacion-steps">
+            <div class="activacion-step">
+              <div class="activacion-num">1</div>
+              <div class="activacion-content">
+                <p class="activacion-date">Esta semana — antes del 21/04</p>
+                <p class="activacion-title">Mensaje individual por WhatsApp</p>
+                <p>Escribirle a cada una de forma personal (no un mensaje grupal). Contarles del opening y pedirles ayuda para correr la voz.</p>
+              </div>
+            </div>
+            <div class="activacion-step">
+              <div class="activacion-num">2</div>
+              <div class="activacion-content">
+                <p class="activacion-date">Semana del 21/04</p>
+                <p class="activacion-title">Compartir el post del anuncio</p>
+                <p>Enviarles el link del post de apertura directamente al chat y pedirles que lo compartan en sus historias.</p>
+              </div>
+            </div>
+            <div class="activacion-step">
+              <div class="activacion-num">3</div>
+              <div class="activacion-content">
+                <p class="activacion-date">Semana del 12/05</p>
+                <p class="activacion-title">Invitarlas a ser las primeras</p>
+                <p>Ofrecerles ser de las primeras clientas del nuevo salón, con un beneficio especial. Que cuando lo vivan, lo cuenten en sus historias.</p>
+              </div>
+            </div>
+          </div>
+
+          <p style="font-size:var(--text-sm);color:#666;margin-top:var(--space-md);margin-bottom:0.6rem">Texto de WhatsApp listo para copiar y personalizar:</p>
+          <div class="copy-block">
+            <div class="copy-block-header">
+              <span>Mensaje para tus embajadoras</span>
+              <button class="btn-copy" onclick="copyText('emb-msg')">Copiar</button>
+            </div>
+            <textarea id="emb-msg" rows="4" readonly>[Nombre], cómo andás! Te cuento que el 18 de mayo abro el salón en Catamarca, en Caseros 385. Estoy muy emocionada y también nerviosa jaja. ¿Podrías compartir mi publicación esta semana cuando la veas? Para mí significa mucho que me ayudes a que me conozcan en la ciudad 🙏</textarea>
+          </div>
+
+          <div class="comment-block">
+            <button class="comment-toggle" aria-expanded="false">
+              <span>¿Tenés algún comentario sobre esta sección?</span>
+              <span class="toggle-icon">+</span>
+            </button>
+            <div class="comment-area" hidden>
+              <textarea id="comment-embajadoras" placeholder="Escribí tu observación aquí..." rows="3"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ 8. PRODUCTOS ══ -->
+      <section class="pres-section" id="s-productos" data-section="productos">
+        <div class="section-inner">
+          <div class="section-header">
+            <span class="section-number">07</span>
+            <h2 class="section-title">Estrategia de productos</h2>
+          </div>
+          <p class="section-lead">Tenés los productos. La clienta ya confía en vos. Solo falta un guión natural para que el producto se venda solo, sin que sientas que estás presionando a nadie.</p>
+
+          <div class="card card-rof mb-md">
+            <p style="font-size:var(--text-sm);color:#888;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.4rem">El problema real</p>
+            <p style="font-size:var(--text-sm);line-height:1.6">No querés parecer una vendedora agresiva — y eso está bien. El error es el otro extremo: tener los productos y no decir nada. La solución está en el medio: integrar la mención del producto al servicio, en el momento exacto, de forma natural.</p>
+          </div>
+
+          <div class="script-card">
+            <h4>El momento justo para ofrecer</h4>
+            <p>Cuando aplicás el aceite de cutículas al final del turno — ese momento donde la clienta ya está relajada y feliz — es el momento perfecto:</p>
+            <br>
+            <p style="font-style:italic;color:rgba(255,255,255,0.9)">"¿Ves este aceite? Aplicarlo 3 veces por semana en casa hace que las cutículas se mantengan así, suavecitas, y que el trabajo dure mucho más. Lo tengo disponible si te querés llevar uno. La mayoría de las chicas se lleva uno cuando lo usan."</p>
+          </div>
+
+          <p style="font-size:var(--text-sm);color:#666;margin-top:var(--space-md);margin-bottom:0.6rem">¿Por qué funciona este guión?</p>
+          <ul class="checklist mb-md">
+            <li>La clienta está en modo relajación y satisfacción</li>
+            <li>Estás usando el producto en ese preciso momento — es una recomendación de cuidado, no una venta</li>
+            <li>La frase "la mayoría de las chicas" es prueba social sin mentir</li>
+          </ul>
+
+          <p style="font-size:var(--text-sm);color:#666;margin-bottom:0.6rem">Productos para empezar (menor resistencia de compra):</p>
+          <table class="productos-table">
+            <thead>
+              <tr><th>Producto</th><th>Por qué se vende fácil</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Aceite de cutículas</strong></td>
+                <td>Lo están viviendo durante el servicio. El guión ya está listo.</td>
+              </tr>
+              <tr>
+                <td><strong>Lima profesional</strong></td>
+                <td>Utilitario, se consume, precio bajo. Fácil de incluir como sugerencia.</td>
+              </tr>
+              <tr>
+                <td><strong>Crema de manos</strong></td>
+                <td>Complementa lo que ya sienten. Refuerza la experiencia de suavidad.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="card card-rof mt-md">
+            <p style="font-size:var(--text-sm);font-weight:500;margin-bottom:0.4rem">Cómo mostrarlo en Instagram (una vez por semana)</p>
+            <p style="font-size:var(--text-sm);color:#666;line-height:1.6">"Yo uso esto todos los días. Y también se lo pongo a mis clientas al final del turno. Si querés llevarte uno, escribime 🤍" — Una foto simple del producto en la mano, sobre la mesada del salón. No necesita ser perfecto.</p>
+          </div>
+
+          <div class="comment-block">
+            <button class="comment-toggle" aria-expanded="false">
+              <span>¿Tenés algún comentario sobre esta sección?</span>
+              <span class="toggle-icon">+</span>
+            </button>
+            <div class="comment-area" hidden>
+              <textarea id="comment-productos" placeholder="Escribí tu observación aquí..." rows="3"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ 9. OBJETIVOS ══ -->
+      <section class="pres-section" id="s-objetivos" data-section="objetivos">
+        <div class="section-inner">
+          <div class="section-header">
+            <span class="section-number">08</span>
+            <h2 class="section-title">Objetivos y metas</h2>
+          </div>
+
+          <div class="hero-stat">
+            <p class="hero-stat-number">66</p>
+            <p class="hero-stat-label">turnos mensuales — la meta central<br><span style="font-size:0.85em;color:#aaa">3 clientas/día × 22 días hábiles</span></p>
+          </div>
+
+          <div class="etapas">
+            <div class="etapa-card">
+              <div class="etapa-header" onclick="toggleEtapa(this)">
+                <div>
+                  <p class="etapa-title">Etapa 1 — Pre-apertura</p>
+                  <p class="etapa-dates">14 abril → 17 mayo</p>
+                </div>
+                <span class="etapa-toggle">+</span>
+              </div>
+              <div class="etapa-body">
+                <ul class="obj-list">
+                  <li>Publicar 4-5 veces por semana siguiendo el plan de contenido</li>
+                  <li>Crecer de 1.071 a 1.500 seguidores con audiencia real en SFVC</li>
+                  <li>Activar las 6 embajadoras: mínimo 4 de 6 comparten el anuncio</li>
+                  <li>Conseguir 10 reservas confirmadas antes del 18/05</li>
+                  <li>Crear el perfil de Google Maps antes de abrir</li>
+                </ul>
+              </div>
+            </div>
+            <div class="etapa-card">
+              <div class="etapa-header" onclick="toggleEtapa(this)">
+                <div>
+                  <p class="etapa-title">Etapa 2 — Primer mes</p>
+                  <p class="etapa-dates">18 mayo → 17 junio</p>
+                </div>
+                <span class="etapa-toggle">+</span>
+              </div>
+              <div class="etapa-body">
+                <ul class="obj-list">
+                  <li>20-25 turnos (30-35% de capacidad) — objetivo realista para mercado nuevo</li>
+                  <li>Protocolo Wow ejecutado en el 100% de los turnos, sin excepción</li>
+                  <li>Primeras 5 reseñas en Google Maps</li>
+                  <li>Contactar 3 micro-influencers locales con propuesta de canje</li>
+                  <li>Ofrecer aceite de cutículas en cada turno (meta: 30% se lleva)</li>
+                </ul>
+              </div>
+            </div>
+            <div class="etapa-card">
+              <div class="etapa-header" onclick="toggleEtapa(this)">
+                <div>
+                  <p class="etapa-title">Etapa 3 — Crecimiento</p>
+                  <p class="etapa-dates">Junio → Julio 2026</p>
+                </div>
+                <span class="etapa-toggle">+</span>
+              </div>
+              <div class="etapa-body">
+                <ul class="obj-list">
+                  <li>40-50 turnos mensuales (60-75% de capacidad)</li>
+                  <li>Sistema "traé una amiga" activo (15% descuento por referido)</li>
+                  <li>Al menos 2 menciones de micro-influencers en Instagram</li>
+                  <li>2.000 seguidores con audiencia local</li>
+                </ul>
+              </div>
+            </div>
+            <div class="etapa-card">
+              <div class="etapa-header" onclick="toggleEtapa(this)">
+                <div>
+                  <p class="etapa-title">Etapa 4 — Consolidación</p>
+                  <p class="etapa-dates">Agosto 2026 en adelante</p>
+                </div>
+                <span class="etapa-toggle">+</span>
+              </div>
+              <div class="etapa-body">
+                <ul class="obj-list">
+                  <li>66 turnos mensuales — agenda completa</li>
+                  <li>Lista de espera activa</li>
+                  <li>Evaluar ampliar horarios o sumar colaboradora</li>
+                  <li>Catálogo de productos definido y sistematizado</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <p style="font-family:var(--font-display);font-size:var(--text-lg);margin-top:var(--space-lg);margin-bottom:var(--space-sm)">KPIs a revisar cada lunes</p>
+          <table class="kpis-table">
+            <thead>
+              <tr><th>Indicador</th><th>Meta</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Turnos confirmados esa semana</td><td>Progresivo → 15-16/semana</td></tr>
+              <tr><td>Nuevas seguidoras en Instagram</td><td>+25 por semana (primer mes)</td></tr>
+              <tr><td>Clientas nuevas (primera vez)</td><td>8-10 por mes</td></tr>
+              <tr><td>Clientas que vuelven</td><td>60% regresa en 45 días</td></tr>
+              <tr><td>Reseñas nuevas en Google Maps</td><td>2 por mes</td></tr>
+              <tr><td>Productos vendidos</td><td>3 por mes para empezar</td></tr>
+            </tbody>
+          </table>
+
+          <div class="comment-block">
+            <button class="comment-toggle" aria-expanded="false">
+              <span>¿Tenés algún comentario sobre esta sección?</span>
+              <span class="toggle-icon">+</span>
+            </button>
+            <div class="comment-area" hidden>
+              <textarea id="comment-objetivos" placeholder="Escribí tu observación aquí..." rows="3"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ 10. PRÓXIMOS PASOS ══ -->
+      <section class="pres-section" id="s-proximos" data-section="proximos-pasos">
+        <div class="section-inner">
+          <div class="section-header">
+            <span class="section-number">09</span>
+            <h2 class="section-title">Próximos pasos</h2>
+          </div>
+          <p class="section-lead">Lo que hay que hacer, en el orden que hay que hacerlo. Sin excusas.</p>
+
+          <div class="pasos-list">
+            <div class="paso-item">
+              <div class="paso-badge"><span class="badge badge-urgente">Ahora</span></div>
+              <div class="paso-content">
+                <p class="paso-title">Escribirle a tus 6 embajadoras</p>
+                <p class="paso-desc">Un mensaje individual a cada una: Emi, Brisa, Luján, Génesis, Caro y tu tía Ale. El texto está en la sección anterior.</p>
+              </div>
+            </div>
+            <div class="paso-item">
+              <div class="paso-badge"><span class="badge badge-urgente">Ahora</span></div>
+              <div class="paso-content">
+                <p class="paso-title">Publicar el primer post del plan</p>
+                <p class="paso-desc">Foto del mejor trabajo reciente con el texto "Algo está por pasar". El plan empieza hoy.</p>
+              </div>
+            </div>
+            <div class="paso-item">
+              <div class="paso-badge"><span class="badge badge-esta-semana">Esta semana</span></div>
+              <div class="paso-content">
+                <p class="paso-title">Diseñar el post de anuncio oficial</p>
+                <p class="paso-desc">Crear en Canva el diseño del anuncio de apertura en SFVC para publicar el lunes 21/04.</p>
+              </div>
+            </div>
+            <div class="paso-item">
+              <div class="paso-badge"><span class="badge badge-esta-semana">Esta semana</span></div>
+              <div class="paso-content">
+                <p class="paso-title">Conseguir fotos del local nuevo</p>
+                <p class="paso-desc">Aunque esté vacío o a medio armar. Son el contenido de la semana 3 del plan.</p>
+              </div>
+            </div>
+            <div class="paso-item">
+              <div class="paso-badge"><span class="badge badge-proximo-mes">Antes de abrir</span></div>
+              <div class="paso-content">
+                <p class="paso-title">Crear el perfil en Google Maps</p>
+                <p class="paso-desc">Caseros 385, SFVC. Con fotos, horario, descripción y categoría correcta. Debe estar listo antes del 18/05.</p>
+              </div>
+            </div>
+            <div class="paso-item">
+              <div class="paso-badge"><span class="badge badge-proximo-mes">Antes de abrir</span></div>
+              <div class="paso-content">
+                <p class="paso-title">Confirmar 10 reservas pre-apertura</p>
+                <p class="paso-desc">Con las embajadoras activadas y el plan de contenido funcionando, la primera semana no debería arrancar desde cero.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="comment-block">
+            <button class="comment-toggle" aria-expanded="false">
+              <span>¿Tenés algún comentario sobre esta sección?</span>
+              <span class="toggle-icon">+</span>
+            </button>
+            <div class="comment-area" hidden>
+              <textarea id="comment-proximos-pasos" placeholder="Escribí tu observación aquí..." rows="3"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ════════ FOOTER ════════ -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <h2 class="footer-title">¿Querés dejarnos tus observaciones?</h2>
+        <p class="footer-subtitle">Revisá cada sección, dejá tus comentarios donde quieras y enviálos todos de un solo clic.</p>
+        <button id="btn-whatsapp" class="btn-whatsapp">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+          </svg>
+          Enviar observaciones
+        </button>
+        <p class="footer-note">Solo se enviarán las secciones donde hayas escrito comentarios.</p>
+        <div class="footer-brand">
+          <img src="assets/isotipo.png" alt="Neogestión" class="footer-brand-logo">
+          <span class="footer-brand-text">Neogestión · Consultoría Estratégica · 2026</span>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /#app -->
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite">No escribiste comentarios en ninguna sección todavía.</div>
+
+  <noscript>
+    <style>#login-overlay{display:none}</style>
+    <p style="text-align:center;padding:2rem;font-family:sans-serif">Esta presentación requiere JavaScript habilitado.</p>
+  </noscript>
+
+  <!-- ════════ JAVASCRIPT ════════ -->
+  <script>
+    // ── Config ──
+    const AUTH = { user: 'rof', pass: 'neorof999*' };
+    const SESSION_KEY = 'neo_rof_auth_v1';
+    const WA_NUMBER = '5493835437049';
+
+    const SECTION_NAMES = {
+      'diagnostico':    'Tu Negocio Hoy',
+      'buyer-persona':  'Tu Clienta Ideal',
+      'diferenciador':  'Tu Gran Diferenciador',
+      'plan-4-semanas': 'Plan de 4 Semanas',
+      'protocolo-wow':  'Protocolo Wow',
+      'embajadoras':    'Tu Red de Embajadoras',
+      'productos':      'Estrategia de Productos',
+      'objetivos':      'Objetivos y Metas',
+      'proximos-pasos': 'Próximos Pasos'
+    };
+
+    // ── Login ──
+    function initLogin() {
+      const overlay = document.getElementById('login-overlay');
+      const app = document.getElementById('app');
+
+      if (sessionStorage.getItem(SESSION_KEY) === 'true') {
+        overlay.style.display = 'none';
+        app.hidden = false;
+        initScrollReveal();
+        return;
+      }
+
+      document.getElementById('login-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const u = document.getElementById('login-user').value.trim();
+        const p = document.getElementById('login-pass').value;
+        const errEl = document.getElementById('login-error');
+
+        if (u === AUTH.user && p === AUTH.pass) {
+          sessionStorage.setItem(SESSION_KEY, 'true');
+          errEl.textContent = '';
+          overlay.classList.add('fade-out');
+          setTimeout(function() {
+            overlay.style.display = 'none';
+            app.hidden = false;
+            initScrollReveal();
+          }, 500);
+        } else {
+          errEl.textContent = 'Usuario o contraseña incorrectos';
+          var card = document.querySelector('.login-card');
+          card.classList.remove('shake');
+          void card.offsetWidth; // reflow
+          card.classList.add('shake');
+          document.getElementById('login-pass').value = '';
+          document.getElementById('login-pass').focus();
+        }
+      });
+    }
+
+    // ── Scroll Reveal ──
+    function initScrollReveal() {
+      var sections = document.querySelectorAll('.pres-section');
+      sections[0].classList.add('visible');
+
+      if (!('IntersectionObserver' in window)) {
+        sections.forEach(function(s) { s.classList.add('visible'); });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      sections.forEach(function(s, i) {
+        if (i > 0) observer.observe(s);
+      });
+    }
+
+    // ── Comment Toggles ──
+    function initCommentToggles() {
+      document.querySelectorAll('.comment-toggle').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var area = btn.nextElementSibling;
+          var isOpen = !area.hidden;
+          area.hidden = isOpen;
+          btn.setAttribute('aria-expanded', String(!isOpen));
+          btn.querySelector('.toggle-icon').textContent = isOpen ? '+' : '−';
+        });
+      });
+    }
+
+    // ── Accordion Etapas ──
+    function toggleEtapa(header) {
+      var body = header.nextElementSibling;
+      var isOpen = body.classList.contains('open');
+      body.classList.toggle('open', !isOpen);
+      header.classList.toggle('open', !isOpen);
+    }
+
+    // ── Copy text ──
+    function copyText(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.select();
+      el.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        var btn = el.parentElement.querySelector('.btn-copy');
+        if (btn) { btn.textContent = '¡Copiado!'; setTimeout(function() { btn.textContent = 'Copiar'; }, 2000); }
+      } catch(e) {}
+    }
+
+    // ── Toast ──
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      if (msg) t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(function() { t.classList.remove('show'); }, 3200);
+    }
+
+    // ── WhatsApp ──
+    function buildMessage() {
+      var today = new Date().toLocaleDateString('es-AR', {
+        weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
+      });
+
+      var lines = [
+        '*Observaciones de Rocío — Auditoría ROF Beauty*',
+        '📅 ' + today,
+        ''
+      ];
+
+      var hasContent = false;
+      Object.keys(SECTION_NAMES).forEach(function(id) {
+        var el = document.getElementById('comment-' + id);
+        var val = el ? el.value.trim() : '';
+        if (val) {
+          hasContent = true;
+          lines.push('*Sección: ' + SECTION_NAMES[id] + '*');
+          lines.push(val);
+          lines.push('');
+        }
+      });
+
+      if (!hasContent) return null;
+      lines.push('_Enviado desde la presentación Neogestión_');
+      return lines.join('\n');
+    }
+
+    function initWhatsApp() {
+      document.getElementById('btn-whatsapp').addEventListener('click', function() {
+        var msg = buildMessage();
+        if (!msg) {
+          showToast('Escribí al menos un comentario antes de enviar 💬');
+          return;
+        }
+        var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+    }
+
+    // ── Init ──
+    document.addEventListener('DOMContentLoaded', function() {
+      initLogin();
+      initCommentToggles();
+      initWhatsApp();
+    });
+  </script>
+</body>
+</html>
